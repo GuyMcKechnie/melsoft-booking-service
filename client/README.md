@@ -1,73 +1,51 @@
-# React + TypeScript + Vite
+# Booking Service — Full-Stack Booking & Reservation System
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This repository is a teaching project that implements a complete booking and reservation system. It includes a TypeScript React front-end (in `client/`) and a simple Node.js/Express back-end (in `server/`). The code demonstrates core concepts for building scheduling apps: displaying available slots, creating bookings with conflict detection, and managing reservations.
 
-Currently, two official plugins are available:
+**Tech stack:**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+-   **Front-end:** React + TypeScript + Vite
+-   **Styling:** Tailwind CSS (utility-first styling)
+-   **Back-end:** Node.js + Express
+-   **Data storage:** In-memory array (no external database required)
 
-## React Compiler
+**Core API endpoints (server):**
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+-   `GET /api/slots` — returns available time slots for a selected resource and date
+-   `POST /api/bookings` — creates a new booking after conflict checks
+-   `GET /api/bookings/:date/:resource` — lists bookings for a given date and resource
+-   `DELETE /api/bookings/:id` — cancels a booking by ID
 
-## Expanding the ESLint configuration
+**Front-end features (client):**
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+-   Resource Selector: choose the resource to book (e.g., table or room)
+-   Date Picker: pick the desired date
+-   Availability View: shows clickable available time slots
+-   Booking Form: collect user details (name, email) and confirm booking
+-   Reservation List: view and cancel existing bookings
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Getting started (basic):
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+1. Install and run the front-end
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```powershell
+cd client
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+2. Install and run the server
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```powershell
+cd server
+npm install
+node app.js
 ```
+
+Notes:
+
+-   The back-end uses an in-memory array to store bookings; restarting the server clears data.
+-   See `docs/overview.md` for a longer project overview and development suggestions.
+
+Disclaimer:
+This README was generated (or partially generated) by an AI assistant based on the project overview in `docs/overview.md`. Please review the contents for accuracy and update any instructions, ports, or scripts to match your local setup.
