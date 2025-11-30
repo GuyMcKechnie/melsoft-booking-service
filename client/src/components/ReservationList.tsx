@@ -7,6 +7,22 @@ export default function ReservationList({
     bookings?: any[];
     onCancel?: (id: string) => void;
 }) {
+    const [cancellingId, setCancellingId] = React.useState<string | null>(null);
+
+    async function handleCancel(id: string) {
+        const ok = window.confirm("Cancel this reservation?");
+        if (!ok) return;
+        try {
+            setCancellingId(id);
+            const res = onCancel?.(id);
+            if (res && typeof (res as Promise<any>).then === "function") {
+                await res;
+            }
+        } finally {
+            setCancellingId(null);
+        }
+    }
+
     return (
         <div className="p-4 bg-white shadow-sm rounded-md mt-4">
             <div className="text-sm font-semibold text-gray-700">
@@ -34,10 +50,13 @@ export default function ReservationList({
                         </div>
                         <div className="ml-4">
                             <button
-                                className="text-red-600 hover:underline"
-                                onClick={() => onCancel?.(b.id)}
+                                className="text-red-600 hover:underline disabled:opacity-50"
+                                onClick={() => handleCancel(b.id)}
+                                disabled={cancellingId === b.id}
                             >
-                                Cancel
+                                {cancellingId === b.id
+                                    ? "Cancelling..."
+                                    : "Cancel"}
                             </button>
                         </div>
                     </li>

@@ -90,6 +90,7 @@ function App() {
                     )}
                     <AvailabilityView
                         slots={slots}
+                        selected={selectedTime}
                         onSelect={(t) => setSelectedTime(t)}
                     />
                     <BookingForm

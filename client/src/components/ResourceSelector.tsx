@@ -1,5 +1,3 @@
-import React from "react";
-
 export default function ResourceSelector({
     resources = ["Table 1", "Table 2", "Room A"],
     value,
