@@ -10,12 +10,12 @@ export default function ResourceSelector({
     onChange?: (v: string) => void;
 }) {
     return (
-        <div className="p-2">
-            <label className="block text-sm font-medium text-gray-700">
+        <div className="p-4 bg-white shadow-sm rounded-md">
+            <label className="block text-sm font-semibold text-gray-700">
                 Resource
             </label>
             <select
-                className="mt-1 block w-full rounded-md border-gray-300"
+                className="mt-2 block w-full rounded-md border border-gray-300 px-3 py-2 bg-white focus:ring-2 focus:ring-blue-200"
                 value={value}
                 onChange={(e) => onChange?.(e.target.value)}
             >
