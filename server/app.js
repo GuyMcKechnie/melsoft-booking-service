@@ -1,7 +1,6 @@
 const express = require('express');
 const cors = require('cors');
 const app = express();
-const port = process.env.PORT || 3000;
 
 app.use(cors());
 app.use(express.json());
@@ -102,6 +101,11 @@ app.delete('/api/bookings/:id', (req, res) => {
     res.json(removed);
 });
 
-app.listen(port, () => {
-    console.log(`Booking API listening at http://localhost:${port}`);
-});
+if (require.main === module) {
+    const port = process.env.PORT || 3000;
+    app.listen(port, () => {
+        console.log(`Booking API listening at http://localhost:${port}`);
+    });
+}
+
+module.exports = app;
